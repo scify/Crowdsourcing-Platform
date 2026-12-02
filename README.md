@@ -3,7 +3,6 @@
 
 [![CI](https://github.com/scify/Crowdsourcing-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/scify/Crowdsourcing-Platform/actions/workflows/ci.yml)
 [![Security](https://github.com/scify/Crowdsourcing-Platform/actions/workflows/security.yml/badge.svg)](https://github.com/scify/Crowdsourcing-Platform/actions/workflows/security.yml)
-[![CodeQL](https://github.com/scify/Crowdsourcing-Platform/actions/workflows/codeql.yml/badge.svg)](https://github.com/scify/Crowdsourcing-Platform/actions/workflows/codeql.yml)
 [![codecov](https://codecov.io/github/scify/Crowdsourcing-Platform/graph/badge.svg)](https://codecov.io/github/scify/Crowdsourcing-Platform)
 [![GitHub release](https://img.shields.io/github/v/release/scify/Crowdsourcing-Platform)](https://github.com/scify/Crowdsourcing-Platform/releases)
 [![GitHub Issues](https://img.shields.io/github/issues/scify/Crowdsourcing-Platform)](https://github.com/scify/Crowdsourcing-Platform/issues)

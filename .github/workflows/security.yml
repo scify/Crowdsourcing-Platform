@@ -5,7 +5,6 @@
 # Each commented-out input shows its default. Uncomment a line only to change it.
 # The "e.g." comment shows other accepted values.
 # To change an input, also uncomment the `with:` line.
-# CodeQL and Semgrep (static analysis of our own code) stay in codeql.yml.
 name: Security
 
 on:
