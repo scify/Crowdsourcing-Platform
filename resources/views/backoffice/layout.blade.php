@@ -39,7 +39,7 @@
             </section>
             <footer class="bo-footer">
                 <div class="float-end d-none d-sm-inline">
-                    <b>Version</b> {{ config("app.version") }}
+                    <b>Version</b> {{ config("app.version") }}@if (config("app.commit")) ({{ config("app.commit") }})@endif
                 </div>
                 <strong>Created by <a target="_blank" href="https://www.scify.org">SciFY.org</a></strong>
             </footer>

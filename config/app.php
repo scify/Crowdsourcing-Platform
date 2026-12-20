@@ -7,7 +7,7 @@ use App\Providers\ComposerServiceProvider;
 use App\Providers\ConfigServiceProvider;
 use App\Providers\EventServiceProvider;
 use App\Providers\RouteServiceProvider;
-use Barryvdh\Debugbar\ServiceProvider;
+use App\Utils\DeployedCommit;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use Illuminate\Auth\AuthServiceProvider;
 use Illuminate\Auth\Passwords\PasswordResetServiceProvider;
@@ -64,6 +64,7 @@ use Illuminate\Support\Str;
 use Illuminate\Translation\TranslationServiceProvider;
 use Illuminate\Validation\ValidationServiceProvider;
 use Illuminate\View\ViewServiceProvider;
+use SocialiteProviders\Manager\ServiceProvider as SocialiteServiceProvider;
 
 return [
     /**
@@ -184,7 +185,10 @@ return [
     'google_comment_analyzer_key' => env('GOOGLE_TRANSLATE_KEY'),
     'google_analytics_id' => env('GA_ID'),
     'google_tag_manager_id' => env('GOOGLE_TAG_MANAGER_ID'),
-    'version' => env('APP_VERSION'),
+    // The version is defined only in package.json (see "Releasing" in README.md).
+    'version' => json_decode(file_get_contents(base_path('package.json')), true)['version'],
+    // The deployed commit: REVISION (written by the deploy workflow, which copies no .git) or .git/HEAD.
+    'commit' => DeployedCommit::short(base_path()),
     'admin_pass_seed' => env('DEFAULT_ADMIN_USER_PASSWORD_FOR_SEED'),
     'mailchimp_api_key' => env('MAILCHIMP_API_KEY'),
     'user_way_id' => env('USERWAY_ID'),
@@ -246,10 +250,9 @@ return [
         ComposerServiceProvider::class,
         // For image manipulation http://image.intervention.io/
         ConfigServiceProvider::class,
-        SocialiteProviders\Manager\ServiceProvider::class,
+        SocialiteServiceProvider::class,
     ], env('APP_ENV') === 'local' ? [
         IdeHelperServiceProvider::class,
-        ServiceProvider::class,
     ] : []),
 
     /*
