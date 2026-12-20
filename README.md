@@ -25,6 +25,7 @@ and Questionnaires.
 - [Documentation](#documentation)
 - [Organizations using the Crowdsourcing platform](#organizations-using-the-crowdsourcing-platform)
 - [Benefits of Open Source applications](#benefits-of-open-source-applications)
+- [Releasing](#releasing)
 - [Contributing](#contributing)
 - [License](#license)
 - [Credits](#credits)
@@ -79,6 +80,53 @@ Offering the code under open source licenses includes many benefits. Of those, t
   the project. The code remains always freely available.
 - Stakeholders can add features, change it, improve it, adjust to their needs.
 - New contributions are added to the existing solution so that everyone benefits.
+
+## Releasing
+
+Releases follow [Semantic Versioning](https://semver.org/): increase the **major** version for changes that break
+users or deployments without a migration path, the **minor** version for new features and compatible changes, and the
+**patch** version for bug fixes only. The version is defined only in `package.json`; the footers show it, with the
+short hash of the deployed commit. Releases are tagged `vX.Y.Z`. All changes are recorded in
+[CHANGELOG.md](CHANGELOG.md).
+
+`master` accepts changes only through pull requests with passing status checks, so a release goes through a pull
+request. To release version `X.Y.Z` from an up-to-date `master` with green CI:
+
+1. Create a branch, for example `git switch -c chore/release-vX.Y.Z`. In `CHANGELOG.md`, rename `## [Unreleased]`
+   to `## [X.Y.Z] - YYYY-MM-DD`, add a new empty `## [Unreleased]` above it, and update the compare links at the end
+   of the file.
+2. Set the version (this updates `package.json` and `package-lock.json`, without a commit or tag):
+
+   ```bash
+   ddev npm version X.Y.Z --no-git-tag-version
+   ```
+
+3. Commit, push and open a pull request; merge it when CI passes:
+
+   ```bash
+   git add CHANGELOG.md package.json package-lock.json
+   git commit -m "chore: release vX.Y.Z"
+   git push -u origin chore/release-vX.Y.Z
+   gh pr create --title "chore: release vX.Y.Z" --body "Release vX.Y.Z. See CHANGELOG.md."
+   ```
+
+4. Tag the merge commit on `master` and push the tag:
+
+   ```bash
+   git switch master && git pull --ff-only
+   git tag -a vX.Y.Z -m "vX.Y.Z"
+   git push origin vX.Y.Z
+   ```
+
+5. Create the GitHub release, with the changelog section as the release notes:
+
+   ```bash
+   awk '/^## \[X.Y.Z\]/{found=1; next} /^## \[/{found=0} found' CHANGELOG.md > release-notes.md
+   gh release create vX.Y.Z --title "vX.Y.Z" --notes-file release-notes.md --verify-tag
+   rm release-notes.md
+   ```
+
+6. Deploy with the workflow in `scify/crowdsourcing-deployment`.
 
 ## Contributing
 
