@@ -26,3 +26,6 @@ public/*.html
 
 bootstrap/cache/*
 public/fonts/vendor
+
+# Written by the deploy workflow (see config/app.php)
+/REVISION
