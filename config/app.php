@@ -7,7 +7,6 @@ use App\Providers\ComposerServiceProvider;
 use App\Providers\ConfigServiceProvider;
 use App\Providers\EventServiceProvider;
 use App\Providers\RouteServiceProvider;
-use Barryvdh\Debugbar\ServiceProvider;
 use Barryvdh\LaravelIdeHelper\IdeHelperServiceProvider;
 use Illuminate\Auth\AuthServiceProvider;
 use Illuminate\Auth\Passwords\PasswordResetServiceProvider;
@@ -64,6 +63,7 @@ use Illuminate\Support\Str;
 use Illuminate\Translation\TranslationServiceProvider;
 use Illuminate\Validation\ValidationServiceProvider;
 use Illuminate\View\ViewServiceProvider;
+use SocialiteProviders\Manager\ServiceProvider as SocialiteServiceProvider;
 
 return [
     /**
@@ -246,10 +246,9 @@ return [
         ComposerServiceProvider::class,
         // For image manipulation http://image.intervention.io/
         ConfigServiceProvider::class,
-        SocialiteProviders\Manager\ServiceProvider::class,
+        SocialiteServiceProvider::class,
     ], env('APP_ENV') === 'local' ? [
         IdeHelperServiceProvider::class,
-        ServiceProvider::class,
     ] : []),
 
     /*
