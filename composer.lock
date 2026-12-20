@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "075d4464c058a9c1dce50eabbd61ea69",
+    "content-hash": "53b469f6b7e5bcb5efcbcf2b9c13a43e",
     "packages": [
         {
             "name": "awobaz/compoships",
