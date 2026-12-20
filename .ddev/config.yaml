@@ -11,6 +11,9 @@ database:
     version: "8.4"
 use_dns_when_possible: true
 composer_version: "2"
+# composer.json requires Composer 2.11. composer_version "2" installs the newest 2.x when
+# DDEV builds the image, so an older DDEV keeps an older Composer. 1.25.6 is the first with Composer 2.11.
+ddev_version_constraint: ">= 1.25.6"
 web_environment: []
 nodejs_version: auto
 corepack_enable: false
