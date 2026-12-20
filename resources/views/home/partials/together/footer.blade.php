@@ -93,7 +93,7 @@
                         Copyright &copy; {{ date("Y") }} <a target=" _blank"
                                                             href="https://ecas.org">ECAS.org</a>
                         All rights reserved. | Version
-                        <pre class="d-inline">{{ config("app.version")}}</pre>
+                        <pre class="d-inline">{{ config("app.version") }}@if (config("app.commit")) ({{ config("app.commit") }})@endif</pre>
                     </div>
                 </div>
             </div>
