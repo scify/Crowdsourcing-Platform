@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
     ci:
-        uses: scify/.github/.github/workflows/laravel-ci.yml@v0.1
+        uses: scify/.github/.github/workflows/laravel-ci.yml@13d84f2e990ebc04ba1aa1d2766643f4594054aa # v0.4.0
         secrets:
             CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }} # needed only with coverage-file
         with:
